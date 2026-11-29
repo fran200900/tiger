@@ -1,81 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Tiger Club - Cadastre-se e ganhe 30% de bônus.">
     <link rel="canonical" href="https://bancatigerclub.com/">
+    <link rel="preconnect" href="https://app.superacertos.club">
     <title>Tiger Club - Cadastre-se e ganhe 30% de bônus</title>
-    
+
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body, html {
-            height: 100vh;
-            font-family: 'Roboto', sans-serif;
-            overflow-x: hidden;
-        }
 
-        /* OVERLAY SUPERACERTOS - VERSÃO SIMPLIFICADA E FORTE */
-        .super-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
+        html, body {
             width: 100%;
             height: 100%;
+            overflow: hidden;
+            background: #1b1b1b;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* H1 invisível (bom para SEO, sem aparecer na tela) */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+        }
+
+        /* IFRAME EM TELA CHEIA */
+        #embeddedIframe {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;   /* fallback */
+            height: 100dvh;  /* altura real no celular */
+            border: 0;
+            display: block;
+        }
+
+        /* BANNER */
+        .super-overlay {
+            position: fixed;
+            inset: 0;
             z-index: 99999;
-            cursor: pointer;
             background: rgba(0, 0, 0, 0.8);
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        .super-overlay.hidden { display: none; }
 
-        .super-overlay img {
+        .super-box {
+            position: relative;
             max-width: 94%;
             max-height: 90%;
+            display: flex;
+        }
+        .super-box a { display: flex; }
+        .super-box img {
+            max-width: 100%;
+            max-height: 90vh;
             box-shadow: 0 0 50px gold;
             border-radius: 15px;
         }
 
-        /* Seu conteúdo original continua abaixo */
-        header, footer, #main-content, iframe {
-            z-index: 1;
+        .super-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 40px;
+            height: 40px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #d90429;
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+        .super-close:hover { background: #ff1f45; }
+
+        @media (max-width: 600px) {
+            .super-close { top: 6px; right: 6px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- OVERLAY SUPERACERTOS -->
-    <a href="https://app.superacertos.club/pr/Vn9qOT6U" target="_blank" id="superLink" class="super-overlay">
-        <img src="superacertos.png" alt="Super Acertos">
-    </a>
+    <h1 class="sr-only">Tiger Club - Cadastre-se e ganhe 30% de bônus</h1>
 
-    <!-- === SEU CÓDIGO ORIGINAL COMEÇA AQUI === -->
-    <header></header>
-    <div id="main-content">
-        <div id="jogar">
-            <iframe id="embeddedIframe" 
-                    src="https://app.superacertos.club/pr/Vn9qOT6U"
-                    width="100%" height="600" 
-                    sandbox="allow-scripts allow-same-origin allow-clipboard-read allow-clipboard-write">
-            </iframe>
+    <!-- SITE EM TELA CHEIA -->
+    <iframe id="embeddedIframe"
+            src="https://app.tigersclub.vip/pr/Ken73590"
+            title="Tiger Club"
+            allow="clipboard-read; clipboard-write"
+            referrerpolicy="no-referrer-when-downgrade"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-clipboard-read allow-clipboard-write">
+    </iframe>
+
+    <!-- BANNER -->
+    <div id="superOverlay" class="super-overlay" role="dialog" aria-label="Promoção Super Acertos">
+        <div class="super-box">
+            <button type="button" id="superClose" class="super-close" aria-label="Fechar banner">&times;</button>
+            <a href="https://app.superacertos.club/pr/Vn9qOT6U" target="_blank" rel="noopener">
+                <img src="superacertos.png" alt="Super Acertos" decoding="async">
+            </a>
         </div>
-        <!-- O resto do seu conteúdo (palpites, sobre, etc) -->
     </div>
-    <footer>
-        <!-- Seus botões do footer -->
-    </footer>
 
     <script>
-        // Garante que o clique funcione
-        document.getElementById('superLink').addEventListener('click', function() {
-            window.open('https://app.superacertos.club/pr/Vn9qOT6U', '_blank');
-        });
+        var overlay = document.getElementById('superOverlay');
 
-        // Seu JavaScript original
-        function openWindow(url, target) {
-            window.open(url, target, 'noopener,noreferrer');
+        function fecharBanner() {
+            overlay.classList.add('hidden');
+            try { sessionStorage.setItem('bannerFechado', '1'); } catch (e) {}
         }
+
+        try {
+            if (sessionStorage.getItem('bannerFechado') === '1') overlay.classList.add('hidden');
+        } catch (e) {}
+
+        document.getElementById('superClose').addEventListener('click', fecharBanner);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) fecharBanner(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharBanner(); });
     </script>
 </body>
 </html>
